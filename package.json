@@ -1,0 +1,14 @@
+{
+  "name": "securebank-cypress",
+  "version": "1.0.0",
+  "scripts": {
+    "cypress:open": "cypress open",
+    "cypress:run": "cypress run",
+    "serve": "http-server src -p 3000 -c-1",
+    "test": "cypress run"
+  },
+  "devDependencies": {
+    "cypress": "^12.17.4",
+    "http-server": "^14.1.1"
+  }
+}

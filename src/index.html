@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SecureBank</title>
+
+    <style>
+        * { box-sizing: border-box; font-family: Poppins, sans-serif; }
+
+        body {
+            margin: 0;
+            background: #e8edf5;
+            display: flex;
+            height: 100vh;
+        }
+
+        .layout { display: flex; width: 100%; height: 100%; }
+
+        /* SIDEBAR */
+        .sidebar {
+            width: 240px;
+            background: #0d2b57;
+            padding: 20px;
+            color: white;
+            display: none; 
+        }
+
+        .logo { font-size: 1.5rem; font-weight: 700; margin-bottom: 20px; }
+
+        .menu-btn {
+            width: 100%;
+            background: #1c3f72;
+            border: none;
+            padding: 12px;
+            border-radius: 8px;
+            color: white;
+            cursor: pointer;
+            margin-bottom: 10px;
+            text-align: left;
+        }
+
+        .menu-btn:hover { background: #2b5395; }
+        .logout { background: #c62828; }
+        .logout:hover { background: #a31515; }
+
+        /* CONTENT */
+        .main-area {
+            flex: 1;
+            padding: 40px;
+            overflow-y: auto;
+        }
+
+        /* LOGIN */
+        .login-screen {
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .login-card {
+            background: white;
+            padding: 40px;
+            width: 380px;
+            border-radius: 14px;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.15);
+            text-align: center;
+        }
+
+        .login-card input {
+            width: 100%;
+            padding: 14px;
+            margin-bottom: 12px;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+        }
+
+        .login-btn {
+            background: #0d2b57;
+            color: white;
+            border: none;
+            padding: 14px;
+            width: 100%;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        .login-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .error {
+            margin-top: 12px;
+            padding: 12px;
+            background: #ffebee;
+            border-left: 4px solid #c62828;
+            border-radius: 6px;
+            color: #c62828;
+        }
+
+        /* DASHBOARD */
+        .dashboard { display: none; }
+
+        .balance-card {
+            background: white;
+            padding: 20px;
+            width: 260px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.1);
+        }
+
+        .balance-card p {
+            font-size: 1.6rem;
+            font-weight: bold;
+            color: #0a7a31;
+        }
+
+        /* TRANSFER */
+        .transfer-page { display: none; }
+
+        #transferForm {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            width: 360px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.1);
+            display: flex;
+            gap: 12px;
+            flex-direction: column;
+        }
+
+        #transferForm input {
+            padding: 12px;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+        }
+
+        .success {
+            margin-top: 12px;
+            padding: 12px;
+            background: #d1f3da;
+            border-left: 4px solid #2e7d32;
+            border-radius: 6px;
+            color: #2e7d32;
+        }
+
+        /* HISTORY */
+        .history-page { display: none; }
+
+        .history-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .history-list li {
+            background: white;
+            padding: 14px;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+        <h2 class="logo" data-cy="bank-name">SecureBank</h2>
+        <button class="menu-btn" data-cy="menu-dashboard">🏠 Dashboard</button>
+        <button class="menu-btn" data-cy="menu-transfer">💸 Transfer</button>
+        <button class="menu-btn" data-cy="menu-history">📄 Transactions</button>
+        <button class="menu-btn" data-cy="menu-profile">👤 Profile</button>
+        <button class="menu-btn logout" data-cy="logout-button">Logout</button>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-area">
+
+        <!-- LOGIN PAGE -->
+        <section class="login-screen" data-cy="login-screen">
+            <div class="login-card">
+                <h1 data-cy="bank-name">🏦 SecureBank</h1>
+                <h2 data-cy="login-title">Secure Login</h2>
+
+                <form data-cy="login-form">
+                    <input type="email" data-cy="username-input" placeholder="Email">
+                    <input type="password" data-cy="password-input" placeholder="Password">
+
+                    <button type="submit" class="login-btn" data-cy="login-button">
+                        <span data-cy="login-text">Login</span>
+                        <span data-cy="loading" style="display:none;">Checking...</span>
+                    </button>
+
+                    <div class="error" data-cy="error-message" style="display:none;">
+                        Incorrect username or password
+                    </div>
+                </form>
+            </div>
+        </section>
+
+        <!-- DASHBOARD -->
+        <section class="dashboard" data-cy="dashboard">
+            <h2 data-cy="welcome-message">Welcome!</h2>
+
+            <div class="balance-card">
+                <h4>Balance</h4>
+                <p data-cy="balance">₺15,000.00</p>
+            </div>
+        </section>
+
+        <!-- TRANSFER PAGE -->
+        <section class="transfer-page" data-cy="transfer-page">
+            <h2>Money Transfer</h2>
+
+            <form id="transferForm" data-cy="transfer-form">
+                <input type="text" placeholder="Recipient name" data-cy="recipient-name">
+                <input type="number" placeholder="Amount (₺)" data-cy="transfer-amount">
+
+                <button type="submit" class="login-btn" data-cy="transfer-button">
+                    <span data-cy="transfer-text">Send Money</span>
+                    <span data-cy="transfer-loading" style="display:none;">Sending...</span>
+                </button>
+            </form>
+
+            <div class="success" data-cy="transfer-success" style="display:none;"></div>
+            <div class="error" data-cy="transfer-error" style="display:none;"></div>
+        </section>
+
+        <!-- HISTORY PAGE -->
+        <section class="history-page" data-cy="history-page">
+            <h2>Transaction History</h2>
+            <ul class="history-list" data-cy="transaction-history"></ul>
+        </section>
+
+    </main>
+</div>
+
+<script>
+/* ---------------- LOGIN ---------------- */
+document.querySelector('[data-cy="login-form"]').addEventListener("submit", async (e) => {
+    e.preventDefault();
+
+    const username = document.querySelector('[data-cy="username-input"]').value;
+    const password = document.querySelector('[data-cy="password-input"]').value;
+
+    const error = document.querySelector('[data-cy="error-message"]');
+    const loginText = document.querySelector('[data-cy="login-text"]');
+    const loading = document.querySelector('[data-cy="loading"]');
+
+    error.style.display = "none";
+    loginText.style.display = "none";
+    loading.style.display = "inline";
+
+    await new Promise(res => setTimeout(res, 2000));
+
+    if (username === "test@bank.com" && password === "123456") {
+        document.querySelector('[data-cy="login-screen"]').style.display = "none";
+        document.querySelector('.sidebar').style.display = "block";
+        showPage("dashboard");
+    } else {
+        error.style.display = "block";
+    }
+
+    loginText.style.display = "inline";
+    loading.style.display = "none";
+});
+
+/* ---------------- NAVIGATION ---------------- */
+function showPage(page) {
+    document.querySelector('[data-cy="dashboard"]').style.display = "none";
+    document.querySelector('[data-cy="transfer-page"]').style.display = "none";
+    document.querySelector('[data-cy="history-page"]').style.display = "none";
+
+    document.querySelector(`[data-cy="${page}"]`).style.display = "block";
+}
+
+document.querySelector('[data-cy="menu-dashboard"]').onclick = () => showPage("dashboard");
+document.querySelector('[data-cy="menu-transfer"]').onclick = () => showPage("transfer-page");
+document.querySelector('[data-cy="menu-history"]').onclick = () => showPage("history-page");
+
+document.querySelector('[data-cy="logout-button"]').onclick = () => location.reload();
+
+/* ---------------- TRANSFERS ---------------- */
+let currentBalance = 15000;
+
+document.querySelector('[data-cy="transfer-form"]').addEventListener("submit", async (e) => {
+    e.preventDefault();
+
+    const name = document.querySelector('[data-cy="recipient-name"]').value;
+    const amount = parseFloat(document.querySelector('[data-cy="transfer-amount"]').value);
+
+    const button = document.querySelector('[data-cy="transfer-button"]');
+    const text = document.querySelector('[data-cy="transfer-text"]');
+    const loading = document.querySelector('[data-cy="transfer-loading"]');
+    const success = document.querySelector('[data-cy="transfer-success"]');
+    const error = document.querySelector('[data-cy="transfer-error"]');
+
+    // Hide previous messages
+    success.style.display = "none";
+    error.style.display = "none";
+
+    // DISABLE BUTTON IMMEDIATELY
+    button.disabled = true;
+    text.style.display = "none";
+    loading.style.display = "inline";
+
+    // Simulate API call delay
+    await new Promise(res => setTimeout(res, 2000));
+
+    if (!amount || amount <= 0) {
+        error.textContent = "Invalid amount!";
+        error.style.display = "block";
+    } 
+    else if (amount > currentBalance) {
+        error.textContent = "Insufficient funds!";
+        error.style.display = "block";
+    }
+    else {
+        currentBalance -= amount;
+
+        // FORMAT WITH COMMA SEPARATOR
+        const formattedBalance = currentBalance.toLocaleString('en-US', {
+            minimumFractionDigits: 2,
+            maximumFractionDigits: 2
+        });
+        document.querySelector('[data-cy="balance"]').textContent = "₺" + formattedBalance;
+
+        success.textContent = `Transferred ₺${amount.toFixed(2)} to ${name}!`;
+        success.style.display = "block";
+
+        // HISTORY ENTRY
+        const list = document.querySelector('[data-cy="transaction-history"]');
+        const li = document.createElement("li");
+        li.textContent = `${new Date().toLocaleString()} — Sent ₺${amount.toFixed(2)} to ${name}`;
+        list.appendChild(li);
+
+        document.querySelector('[data-cy="transfer-form"]').reset();
+    }
+
+    // RE-ENABLE BUTTON AFTER DONE
+    button.disabled = false;
+    text.style.display = "inline";
+    loading.style.display = "none";
+});
+
+</script>
+
+</body>
+</html>6
